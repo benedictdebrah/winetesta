@@ -100,19 +100,6 @@ docker run --rm -p 8000:8000 wine-quality-predictor:local
 
 Then open [http://localhost:8000](http://localhost:8000). If Docker requires elevated access on your machine, prefix **each** command with `sudo`. The `.dockerignore` file leaves the notebook, tests, virtual environment, and local MLflow tracking data out of the image build context.
 
-## Deploy to Vercel
-
-The FastAPI entry point and static asset handling are configured in `pyproject.toml`. With Node.js installed, authenticate and deploy from the project root:
-
-```bash
-npm install --global vercel
-vercel login
-vercel
-vercel --prod
-```
-
-The first `vercel` command links the directory to a Vercel project and creates a preview deployment. `vercel --prod` publishes the production deployment. Check `/api/health` on the deployment URL; it should report `"model": "ready"`.
-
 ## Tests
 
 Run the app tests with:
