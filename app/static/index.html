@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#181411">
+    <meta
+      name="description"
+      content="Estimate wine quality from production sensor measurements."
+    >
+    <title>Wine Quality Predictor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Vintner home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VINTNER <span class="brand-light">/ LAB</span></span>
+      </a>
+      <a class="topbar-link" href="#project-details">Project &amp; method <span aria-hidden="true">↓</span></a>
+      <div class="topbar-status"><span class="status-dot"></span> MODEL ONLINE</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">QUALITY INTELLIGENCE <span>—</span> 01</p>
+        <h1>A better vintage<br>starts with <em>insight.</em></h1>
+        <p class="intro-copy">
+          Enter the latest sensor readings to estimate a wine's quality score.
+          Your model considers seven chemical properties and wine type.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Wine quality prediction">
+        <form id="prediction-form" class="input-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PRODUCTION SAMPLE</p>
+              <h2>Sensor readings</h2>
+            </div>
+            <button type="button" class="text-button" id="sample-button">Load sample ↗</button>
+          </div>
+
+          <div class="field-grid">
+            <label class="field field-wide" for="wine_type">
+              <span>Wine type</span>
+              <select id="wine_type" name="wine_type" required>
+                <option value="red">Red wine</option>
+                <option value="white">White wine</option>
+              </select>
+            </label>
+            <label class="field" for="alcohol">
+              <span>Alcohol <small>% vol</small></span>
+              <input id="alcohol" name="alcohol" type="number" min="0" max="25" step="0.1" value="10.5" required>
+            </label>
+            <label class="field" for="fixed_acidity">
+              <span>Fixed acidity <small>g/L</small></span>
+              <input id="fixed_acidity" name="fixed_acidity" type="number" min="0" max="20" step="0.1" value="7.4" required>
+            </label>
+            <label class="field" for="citric_acid">
+              <span>Citric acid <small>g/L</small></span>
+              <input id="citric_acid" name="citric_acid" type="number" min="0" max="2" step="0.01" value="0.27" required>
+            </label>
+            <label class="field" for="residual_sugar">
+              <span>Residual sugar <small>g/L</small></span>
+              <input id="residual_sugar" name="residual_sugar" type="number" min="0" max="100" step="0.1" value="2.2" required>
+            </label>
+            <label class="field" for="density">
+              <span>Density <small>g/cm³</small></span>
+              <input id="density" name="density" type="number" min="0.9" max="1.1" step="0.0001" value="0.996" required>
+            </label>
+            <label class="field" for="ph">
+              <span>pH <small>0–14 scale</small></span>
+              <input id="ph" name="ph" type="number" min="0.01" max="14" step="0.01" value="3.2" required>
+            </label>
+            <label class="field" for="total_sulfur_dioxide">
+              <span>Total sulfur dioxide <small>mg/L</small></span>
+              <input id="total_sulfur_dioxide" name="total_sulfur_dioxide" type="number" min="0" max="1000" step="1" value="50" required>
+            </label>
+          </div>
+
+          <button class="submit-button" id="submit-button" type="submit">
+            <span>Estimate quality</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="form-note">An estimate to support quality checks — not a substitute for expert tasting.</p>
+        </form>
+
+        <aside class="result-panel" aria-live="polite" aria-atomic="true">
+          <div class="result-topline">
+            <p class="eyebrow">MODEL ESTIMATE</p>
+            <span class="result-icon" aria-hidden="true">✳</span>
+          </div>
+          <div id="result-content" class="result-content">
+            <p class="result-placeholder">Your reading<br>is waiting.</p>
+            <p class="result-hint">Submit the sample to see its predicted quality score.</p>
+          </div>
+          <div class="scale" aria-label="Quality score reference from 1 to 10">
+            <div class="scale-track"><span id="scale-marker"></span></div>
+            <div class="scale-labels"><span>1 · LOW</span><span>10 · HIGH</span></div>
+          </div>
+          <p class="result-footnote">Predicted score on a 1–10 scale. The model's estimate may differ from expert ratings.</p>
+        </aside>
+      </section>
+
+      <section class="project-details" id="project-details" aria-labelledby="project-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE PROJECT <span>—</span> HOW IT WORKS</p>
+            <h2 id="project-title">From cellar readings<br>to a quality estimate.</h2>
+          </div>
+          <p>
+            The project brief is about catching quality issues early across red and white wine
+            production. This app turns eight sensor inputs into a model estimate that can
+            support—not replace—expert tasting.
+          </p>
+        </div>
+
+        <div class="benchmark-grid" aria-label="Notebook evaluation summary">
+          <article class="benchmark-card">
+            <span class="benchmark-label">NOTEBOOK DATA</span>
+            <strong>1,658</strong>
+            <p>records used in the saved analysis</p>
+          </article>
+          <article class="benchmark-card">
+            <span class="benchmark-label">TEST SPLIT</span>
+            <strong>80 / 20</strong>
+            <p>training and held-out test data</p>
+          </article>
+          <article class="benchmark-card">
+            <span class="benchmark-label">TEST RMSE</span>
+            <strong>0.1273</strong>
+            <p>quality-score points, as recorded</p>
+          </article>
+          <article class="benchmark-card benchmark-highlight">
+            <span class="benchmark-label">WITHIN ±0.5</span>
+            <strong>99.70%</strong>
+            <p>notebook test predictions; one was outside</p>
+          </article>
+        </div>
+
+        <div class="method-section">
+          <div class="method-copy">
+            <p class="eyebrow">THE NOTEBOOK PIPELINE</p>
+            <h3>How the estimate is made</h3>
+            <p>
+              The saved model is a scikit-learn pipeline, so numeric transformations and
+              wine-type encoding are applied consistently at training and prediction time.
+            </p>
+          </div>
+          <ol class="method-steps">
+            <li>
+              <span class="step-number">01</span>
+              <div><h4>Prepare the readings</h4><p>Yeo-Johnson transform, IQR-based outlier capping, scaling, and correlated-feature removal.</p></div>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <div><h4>Encode wine type</h4><p>Red or white wine is one-hot encoded alongside seven numeric chemistry measurements.</p></div>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <div><h4>Predict quality</h4><p>A fitted linear regression estimates the expert quality score from the prepared features.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="project-note">
+          <span aria-hidden="true">i</span>
+          <p>
+            These metrics are recorded in the notebook's held-out test results, not recalculated
+            by this website. The source CSV is not included in the repository, and the sample
+            button uses simulated inputs. Validate with fresh production data before relying
+            on the ±0.5-point target.
+          </p>
+          <a href="/docs">Explore the API ↗</a>
+        </div>
+      </section>
+
+      <footer>
+        <span>WINE QUALITY PREDICTION</span>
+        <a href="/docs" target="_blank" rel="noreferrer">API documentation ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
