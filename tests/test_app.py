@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
+from fastapi import HTTPException
 from pydantic import ValidationError
 
 from app.main import app, health, load_model, predict, read_root
@@ -29,6 +30,14 @@ class WinePredictionAppTests(unittest.TestCase):
             health(SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(model=object())))),
             {"status": "ok", "model": "ready"},
         )
+
+    def test_health_returns_503_when_model_is_unavailable(self) -> None:
+        for state in (SimpleNamespace(model=None), SimpleNamespace()):
+            with self.subTest(state=state):
+                request = SimpleNamespace(app=SimpleNamespace(state=state))
+                with self.assertRaises(HTTPException) as error:
+                    health(request)
+                self.assertEqual(error.exception.status_code, 503)
 
     def test_prediction_returns_finite_score(self) -> None:
         request = SimpleNamespace(
