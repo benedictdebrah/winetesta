@@ -70,7 +70,7 @@ The model is loaded at application startup. Startup reports an error if the mode
 
 ## API
 
-- `GET /api/health` — reports whether the model is ready.
+- `GET /api/health` — returns `200` when the model is ready and `503` otherwise.
 - `POST /api/predict` — returns a predicted `quality_score`.
 - `POST /predict/` — compatibility alias for the original prediction route.
 

@@ -70,9 +70,12 @@ def read_root() -> FileResponse:
 
 @app.get("/api/health")
 def health(request: Request) -> dict[str, str]:
+    if getattr(request.app.state, "model", None) is None:
+        raise HTTPException(status_code=503, detail="Prediction model is not ready.")
+
     return {
         "status": "ok",
-        "model": "ready" if hasattr(request.app.state, "model") else "not ready",
+        "model": "ready",
     }
 
 
